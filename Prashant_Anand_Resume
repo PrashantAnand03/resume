@@ -1,0 +1,347 @@
+%-------------------------
+% Rezume, a latex resume template for developers
+% Author : Prashant Anand
+% Based off of: https://github.com/
+% License : MIT
+
+% Hope this resume template helps you land an awesome job. If you found this helpful, please consider starring the github repo here, .
+%-------------------------
+
+%------------PACKAGES----------------
+\documentclass[a4paper,10.99pt]{article}
+\usepackage{graphicx}  % This line loads the graphicx package
+\usepackage{titlesec}
+
+% Customize section spacing
+\titlespacing*{\section}{0pt}{9.9pt}{9.9pt}
+\titlespacing*{\subsection}{0pt}{5pt}{5pt}
+\usepackage{tabularx}  % Ensure this is included in the preamble
+
+
+\usepackage{verbatim} % reimplements the "verbatim" and "verbatim*" environments
+
+\usepackage{titlesec} % provides an interface to sectioning commands i.e. custom elements
+
+\usepackage{color} % provides both foreground and background color management
+
+\usepackage{enumitem} % provides control over enumerate, itemize and description
+
+\usepackage{fancyhdr} % provides extensive facilities for constructing headers, footers and also controlling their use
+
+\usepackage{tabularx} % defines an environment tabularx, extension of "tabular" with an extra designator x, paragraph like column whose width automatically expands to fill the width of the environment
+
+\usepackage{latexsym} % provides mathematical symbols
+
+\usepackage{marvosym} % provides martin vogel's symbol font which contains various symbols
+
+\usepackage[empty]{fullpage} % sets margins to one inch and removes headers, footers etc..
+
+\usepackage[hidelinks]{hyperref} % removes color and shadow of hyperlinks
+
+\usepackage[normalem]{ulem} % provides "\ul" (uline) command which will break at line breaks
+
+\usepackage[english]{babel} % provides culturally determined typographical rules for wide range of languages
+%-----------------------------------------
+
+\input glyphtounicode % converts glyph names to unicode
+\pdfgentounicode=1 % ensures pdfs generated are ats readable
+
+%----------FONT OPTIONS-------------------
+\usepackage[default]{sourcesanspro} % uses the font source sans pro
+\urlstyle{same} % changes url font from default urlfont to font being used by the document
+%-----------------------------------------
+
+
+%----------MARGIN OPTIONS-----------------
+\pagestyle{fancy} % set page style to one configured by fancyhdr
+\fancyhf{} % clear all header and footer fields
+
+\renewcommand{\headrulewidth}{0in} % sets thickness of linerule under header to zero
+\renewcommand{\footrulewidth}{0in} % sets thickness of linerule over footer to zero
+
+\setlength{\tabcolsep}{0in} % sets thickness of column separator in tables to zero
+
+% origin of the document is one inch from the top and from and the left
+% oddsidemargin and evensidemargin both refer to the left margin
+% right margin is indirectly set using oddsidemargin
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\topmargin}{-0.5in}
+% \addtolength{\textheight}{0.2in}
+
+\addtolength{\textwidth}{1.117in} % sets width of text area in the page to one inch
+\addtolength{\textheight}{1.0in} % sets height of text area in the page to one inch
+
+\raggedbottom{} % makes all pages the height of current page, no extra vertical space added
+\raggedright{} % makes all pages the width of current page, no extra horizontal space added
+%------------------------------------------
+
+
+%--------SECTIONING COMMANDS---------
+% \titleformat{<command>}
+%   [<shape>]{<format>}{<label>}{<sep>}
+%     {<before-code>}[<after-code>]
+
+% command is the sectioning command to be redefined
+% shape is the style of the font; scshape stands for small caps style
+% format is the format to be applied to whole title- label and text; absent here
+% label defines the label
+% sep is the horizontal separation between label and title body
+% before-code is the code to be executed before
+% after-code is the code to be executed after
+
+\titleformat{\section}
+  {\scshape\large}{}
+    {0em}{\color{blue}}[\color{black}\titlerule\vspace{0pt}]
+%-------------------------------------
+
+
+%--------REDEFINITIONS----------------
+% redefines the style of the bullet point
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+% redefines the underline depth to 2pt
+\renewcommand{\ULdepth}{2pt}
+%-------------------------------------
+
+
+%--------CUSTOM COMMANDS--------------
+%\vspace{} defines a vertical space of given size, modifying this in custom commands can help stretch or shrink resume to remove or add content
+
+% resumeItem renders a bullet point
+\newcommand{\resumeItem}[1]{
+  \item\small{#1}
+}
+
+% commands to start and end itemization of resumeItem, rightmargin set to 0.11in to avoid the overflow of resumetItem beyond whatever resumeItemHeading is being used
+\newcommand{\resumeItemListStart}{\begin{itemize}[rightmargin=0.11in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+
+% resumeSectionType renders a bolded type to be used under a section, used as skill type here, middle element is used to keep ":"s in the same vertical line
+\newcommand{\resumeSectionType}[3]{
+  \item\begin{tabular*}{0.96\textwidth}[t]{
+    p{0.15\linewidth}p{0.02\linewidth}p{0.81\linewidth}
+  }
+    \textbf{#1} & #2 & #3
+  \end{tabular*}\vspace{-2pt}
+}
+
+% resumeTrioHeading renders three elements in three columns with second element being italicized and first element bolded, can be used for projects with three elements
+\newcommand{\resumeTrioHeading}[3]{
+  \item\small{
+    \begin{tabular*}{0.96\textwidth}[t]{
+      l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}r
+    }
+      \textbf{#1} & \textit{#2} & #3
+    \end{tabular*}
+  }
+}
+
+% resumeQuadHeading renders four elements in a two columns with the second row being italicized and first element of first row bolded, can be used for experience and projects with four elements
+\newcommand{\resumeQuadHeading}[4]{
+  \item
+  \begin{tabular*}{0.96\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \textit{\small#3} & \textit{\small #4} \\
+  \end{tabular*}
+}
+
+% resumeQuadHeadingChild renders the second row of resumeQuadHeading, can be used for experience if different roles in the same company need to added
+\newcommand{\resumeQuadHeadingChild}[2]{
+  \item
+  \begin{tabular*}{0.96\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{\small#1} & {\small#2} \\
+  \end{tabular*}
+}
+
+% commands to start and end itemization of resumeQuadHeading, lefmargin for left indent of 0.15in for resumeItems
+\newcommand{\resumeHeadingListStart}{
+  \begin{itemize}[leftmargin=0.15in, label={}]
+}
+\newcommand{\resumeHeadingListEnd}{\end{itemize}}
+%-------------------------------------------
+
+
+%__________________RESUME____________________
+% You can rearrange sections in any order you may prefer
+\begin{document}
+
+%-----------CONTACT DETAILS------------------
+% Make sure all the details are correct, you can add more links in the first row of second column if needed
+
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \textbf{\Huge Prashant Anand \vspace{4pt}} & % row = 1, col = 1
+  % Location: Kolkata, West bengal, India \\ % row = 1, col = 2
+ \multicolumn{1}{c}{} \\
+ {+91 9508291958} $|$ % row = 2, col = 1
+  \href{mailto:prashantanand033@gmail.com}{\uline{prashantanand033@gmail.com}} $|$ % row = 2, col = 2
+  % \href{https://jane-doe.com}{\uline{jane-doe.com}} $|$ % row = 2, col = 1
+  \href{https://www.linkedin.com/in/prashantanand03/}{\uline{LinkedIn}} $|$ % row = 2, col = 1
+  \href{https://github.com/PrashantAnand03}{\uline{GitHub}} $|$ % row = 2, col = 1
+  \href{https://www.geeksforgeeks.org/user/prashantanand03/}{\uline{GFG}} & % row = 2, col = 1
+   % Mobile: +91 9508291958 \\ % row = 2, col = 2
+   % Location: New Delhi, India \\ % row = 1, col = 2
+\end{tabular*}
+
+
+% \noindent
+% \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+%   \textbf{\Huge Prashant Anand \vspace{3pt}} & % row = 1, col = 1
+%   \raisebox{-1.35cm}{\includegraphics[width=4.2cm, height=2.2cm, keepaspectratio]{image.jpg}}\\[-34pt] % Adjusted space here
+%   % \text{+91 9508291958} $|$
+%   \href{mailto:prashantanand033@gmail.com}{\uline{Email}} $|$ % row = 2, col = 2
+%   \href{https://www.linkedin.com/in/prashantanand03/}{\uline{LinkedIn}} $|$ % row = 2, col = 1
+%   \href{https://github.com/PrashantAnand03}{\uline{GitHub}} $|$ % row = 2, col = 1
+%   \href{https://www.geeksforgeeks.org/user/prashantanand03/}{\uline{GFG}}\vspace{2.0pt} & % row = 2, col = 1
+%   \\
+%   Mobile: +91 9508291958 \\% row = 2, col = 2
+%   \multicolumn{2}{l}{Location: Kolkata, West Bengal, India} \\ % row = 1, col = 2
+% \end{tabular*}
+%-----------------------
+%--------------------------------------------
+
+
+%-----------SUMMARY--------------------------
+% Keep this short, simple and straigth to point
+
+% \section{Full Stack Developer}
+\section{Summary}
+\vspace{-1.0 mm} % Adjust space between Section
+\small{
+  Full Stack Developer with internship experience in building scalable web applications using MERN Stack. Skilled in creating responsive UIs, developing secure REST APIs, and deploying applications. Strong foundation in Java, Data Structures \& Algorithms, and databases.
+}
+
+%--------------SKILLS------------------------
+\vspace{-2.5mm} % Adjust space between Section
+\section{Technical Skills}
+\vspace{-1.0mm} % Adjust space between Section
+  \resumeHeadingListStart{}
+    \renewcommand{\resumeSectionType}[3]{%
+      \item \makebox[3.6cm][l]{\textbf{#1}} #2\hspace{2mm}#3}
+    \resumeSectionType{Programming Languages}{:}{Java}
+
+    \resumeSectionType{Frontend}{:}{HTML, CSS, JavaScript, React.js}
+    \resumeSectionType{Backend}{:}{Node.js, Express.js, REST APls}
+    \resumeSectionType{Databases}{:}{MySQL, MongoDB}
+    % \resumeSectionType{Cloud}{:}{AWS}
+    \resumeSectionType{CS Fundamentals}{:}{Data Structures \& Algorithms, OOP, DBMS, SQL}
+    \resumeSectionType{Version Control \& Tools}{:}{Git, GitHub, GitHub Copilot}
+    \resumeSectionType{Soft Skills}{:}{Problem Solving, Communication Skills, Teamwork}
+    % \resumeSectionType{DevOps}{:}{Git & GitHub (Version Control), GitHub Actions (CI/CD), Terraform (IaC)}
+    % \resumeSectionType{Networking Basics}{:}{IP Addressing, Subnetting, TCP/IP, DNS, DHCP}
+
+    % \resumeSectionType{Version Control}{:}{Git, GitHub}
+    % \resumeSectionType{SAP Technologies}{:}{Basic knowledge of SAP BTP, CAP Model (Node.js), CDS, OData}
+    % \resumeSectionType{Web Development}{:}{HTML, CSS, JavaScript, React.js, Node.js, Express}
+    
+  \resumeHeadingListEnd{}
+%---------------------------------------------
+
+%-----------EDUCATION-----------------
+\vspace{-3.4mm} % Adjust space between Section
+\section{Education}
+\vspace{-0.3mm} % Adjust space between Section
+\setlength{\tabcolsep}{5pt}  % Adjust column padding if needed
+
+\small{
+\makebox[\textwidth][c]{ % Center the table horizontally and add space
+\begin{tabularx}{\dimexpr\textwidth-2mm\relax}{|c|X|c|c|}
+  \hline
+  \textbf{Degree/Certificate} & \textbf{Institute/Board} & \textbf{CGPA/Percentage} & \textbf{Year} \\
+  \hline
+  B.Tech Computer Science and Engineering & Meghnad Saha Institute of Technology, Kolkata
+ & 8.48 CGPA & July 2021 – June 2025 \\
+  % (Current)
+  \hline
+  Higher Secondary (Class XII), CBSE & M.G.M Higher Secondary School, Bokaro
+  & 78.4\% & 2021 \\
+  \hline
+  Secondary (Class X), ICSE & ST. Thomas School, Godda & 76.8\% & 2019 \\
+  \hline
+\end{tabularx}
+}
+}
+%---------------------------------------------
+
+%-----------EXPERIENCE-----------------------
+\vspace{-3.5mm} % Adjust space between Section
+\section{Experience}
+\vspace{-1.0mm} % Adjust space between Section
+\resumeHeadingListStart{}
+
+\resumeQuadHeading{Full Stack Web Developer Intern}{Dec 2024 -- Jan 2025}
+  {EY GDS Next Gen Internship}{}
+    \resumeItemListStart{}
+      \resumeItem{{Developed a \textbf{real-time collaboration tool} using \textbf{MERN stack}, enabling users to perform \textbf{CRUD operations} with live updates.}}
+      \resumeItem{Developed a secure backend with Node.js and Express.js, handling user authentication, data management, and API endpoints.}
+      \resumeItem{Integrated Socket.IO to enable instant synchronization across users, ensuring real-time collaboration.}
+      % \resumeItem{Optimized RESTful APIs, improving backend data handling performance by 30\% for faster response times.}
+    \resumeItemListEnd{}
+    
+  \resumeQuadHeading{Frontend Developer Intern}{Jul 2024 -- Sept 2024}
+  {To-Let Globe}{}
+    \resumeItemListStart{}
+      \resumeItem{Developed and maintained web applications using \textbf{HTML, CSS, JavaScript, and React.js}}
+      \resumeItem{Built key sections of the company's \href{https://tolet-globe.vercel.app/}{\uline{\textbf{dynamic blog platform}}}, including the property listing page and User registration.}
+      \resumeItem{Enhanced website speed by 25\% through frontend optimization techniques.}
+    \resumeItemListEnd{}
+\resumeHeadingListEnd{}
+%---------------------------------------------
+
+%-----------PROJECTS--------------------------
+\vspace{-4.3mm} % Adjust space between Section
+\section{Projects}
+\vspace{-0.9mm} % Adjust space between Section
+  \resumeHeadingListStart{}
+\resumeTrioHeading{\href{https://test-frontend-eight-alpha.vercel.app/}{\uline{Real-Time Collaboration Tool}}}{\textbf{MongoDB, Express.js, Node.js, React.js, Socket.IO}}{\href{https://github.com/PrashantAnand03/real-time-collaboration-frontend}{\uline{Source Code}}}
+      \resumeItemListStart{}
+        \resumeItem{Built a collaborative web app using MERN Stack, enabling multiple users to perform \textbf{CRUD} operations on documents in real-time.}
+         \resumeItem{Implemented a secure Node.js and Express.js backend with user authentication, MongoDB data storage and RESTful API endpoints.}
+         \resumeItem{Integrated WebSockets (Socket.IO) for synchronization, enabling real-time updates across multiple user.}
+      \resumeItemListEnd{}
+  
+    \resumeTrioHeading{\href{https://insight-hub-green.vercel.app/}{\uline{Insight Hub News Aggregator}}}{\textbf{React.js, Axios, React Router, Bootstrap 5, News API}}{\href{https://github.com/PrashantAnand03/Insight-Hub-News-App}{\uline{Source Code}}}
+      \resumeItemListStart{}
+        \resumeItem{Developed a news aggregation web application enabling users to browse the latest news across various categories.}
+        \resumeItem{Integrated a responsive chatbot, enhancing user experience by making content browsing more engaging.}
+        \resumeItem{Incorporated dark mode, seamless navigation, and React Spinner to enhance interactivity and user experience.}
+        \resumeItem{Enhanced performance by optimizing image loading by 25\% using lazy loading.}
+      \resumeItemListEnd{}
+      
+      \resumeTrioHeading{\href{https://carbon-footprint-tracker-rho.vercel.app/}{\uline{Carbon Footprint Tracker}}}{\textbf{HTML, CSS, JavaScript, React.js}}{\href{https://github.com/PrashantAnand03/Carbon-Footprint-Tracker}{\uline{Source Code}}}
+      \resumeItemListStart{}
+        \resumeItem{Developed a web application to track carbon emissions, helping users make informed decisions to reduce their carbon footprint.}
+        % \resumeItem{ Designed a responsive user interface for seamless navigation and efficient data entry, enhancing accessibility}
+         \resumeItem{Led frontend development and carbon tracker integration for accurate carbon footprint calculations.}
+      \resumeItemListEnd{}
+  \resumeHeadingListEnd{}
+%--------------------------------------------
+
+%----------------Achievements----------------------
+\vspace{-4.8mm} % Adjust space between Section
+\section{Achievements}
+\vspace{-1.0mm} % Adjust space between Section
+\begin{itemize}
+    \item Ranked 22nd/1000+ contestants and placed among the top 50 teams in \href{https://drive.google.com/file/d/1svlpqsMslyi6q3oJ4xvdHOL0VRk989rJ/view?usp=drive_link}{\uline{Mercer mettl Limitless Hackathon}}.
+    \item \href{https://drive.google.com/file/d/1FQM481P8IXW-bYaEykLiQNBtyWqCMrCG/view?usp=drive_link}{\uline{Smart India Hackathon 2024, MSIT}} – Idea to quantify coal mines\textquotesingle\ carbon footprint, selected at college level for national evaluation.
+    \item Solved 150+ coding problems on \href{https://www.geeksforgeeks.org/user/prashantanand03/}{\uline{GeeksforGeeks}}.
+\end{itemize}
+
+%----------------CERTIFICATIONS----------------------
+% You can add your certifications etc here.
+\vspace{-4.8mm} % Adjust space between Section
+% \section{Certi{f}ications \& Coursework}
+\section{Certi{f}ications}
+\vspace{-1.0mm} % Adjust space between Section
+  \resumeItemListStart{}
+  \resumeItem{\href{https://drive.google.com/file/d/18yV6GvvX-MTZziiqnlDkhiKVBoSk-ojr/view?usp=drive_link}{\uline{Certified in Programming in Java –  NPTEL IIT Kharagpur}}}
+  % \resumeItem{\href{https://drive.google.com/file/d/1AaGCeNbT3i3fk5YXtAW-Ac2t1Oj16yTO/view?usp=drive_link}{\uline{Certified in Python Programming – NBCMOOCS}}}
+  \resumeItem{\href{https://drive.google.com/file/d/1AaGCeNbT3i3fk5YXtAW-Ac2t1Oj16yTO/view?usp=drive_link}{\uline{Certified in Database Programming with SQL – 
+ ORACLE ACADEMY}}}
+  % \resumeItem{\href{https://drive.google.com/file/d/1iyCMm-iYh91Bk5pVGB-psEkPP1R5oEOD/view?usp=drive_link}{\uline{Certified in Web Development: HTML, CSS, JavaScript, and React – Udemy}}}
+  \resumeItem{\href{https://drive.google.com/file/d/1G0uWvz-zrOG0NcUQthnsRFWRcUG1BolE/view?usp=drive_link}{\uline{Full Stack Web Development (React) –  Data Analytics Skill Association}}} (College Training)
+  \resumeItem{\href{https://drive.google.com/file/d/18MQHRrwtL-KWIgButyqGFiE0hy8IQvhN/view?usp=drive_link}{\uline{Certified in Full Stack MERN Development – 
+ Udemy}}}
+\resumeItemListEnd{}
+%--------------------------------------------
+
+\end{document}
